@@ -3,9 +3,13 @@ name: 01 - Hello
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   hello:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
     steps:
       - name: Saludar
         run: echo "Hola desde GitHub Actions!"
@@ -16,11 +20,10 @@ jobs:
       - name: Ver archivos disponibles
         run: ls -la
 
-  repo-files:
-    runs-on: ubuntu-24.04
-    steps:
       - name: Descargar código del repo
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Ver archivos disponibles
         run: ls -la

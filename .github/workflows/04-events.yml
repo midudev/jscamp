@@ -3,18 +3,23 @@ name: 04 - Events
 on:
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   inspect-event:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
     permissions:
       issues: write
-      
+
     steps:
       - name: Inspect event
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
         run: |
           echo "Event: ${{ github.event_name }}"
           echo "Issue: ${{ github.event.issue.number }}"
-          echo "Comment: ${{ github.event.comment.body }}"
+          printf 'Comment: %s\n' "$COMMENT_BODY"
 
       - name: Comentar como bot en GitHub Actions
         if: github.event_name == 'issues' && github.event.action == 'opened'

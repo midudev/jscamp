@@ -1,12 +1,17 @@
 name: 03 - Schedule
 
 on:
-  schedule:
-    - cron: '0 9 * * MON'
+  # Para practicar cron, descomenta estas dos líneas (hora UTC).
+  # schedule:
+  #   - cron: '0 9 * * MON'
+  workflow_dispatch:
+
+permissions: {}
 
 jobs:
   schedule:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
+    timeout-minutes: 3
     steps:
       - name: Saludar
         run: echo "Hola desde GitHub Actions!"

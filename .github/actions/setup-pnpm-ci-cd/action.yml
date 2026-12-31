@@ -9,24 +9,26 @@ inputs:
   pnpm-version:
     description: "pnpm version"
     required: false
-    default: "11"
+    default: "11.28.2"
 
 runs:
   using: 'composite'
   steps:
     - name: Setup pnpm
-      uses: pnpm/action-setup@v6
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       with:
         version: ${{ inputs.pnpm-version }}
         run_install: false
 
     - name: Setup Node.js
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version: ${{ inputs.node-version }}
+        cache: pnpm
+        cache-dependency-path: 09-ci-cd/pnpm-lock.yaml
 
     - name: Install dependencies
       shell: bash
       run: |
         cd 09-ci-cd
-        pnpm install --frozen-lockfile
+        pnpm install --frozen-lockfile --ignore-scripts
